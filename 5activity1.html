@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>五年级几何探险 - 活动1：面积公式探索</title>
+  <style>
+    body{font-family:'Microsoft YaHei',sans-serif;background:#f5f9ff;margin:0;padding:0}
+    header{background:linear-gradient(135deg,#6a11cb 0%,#2575fc 100%);color:#fff;text-align:center;padding:18px;position:fixed;width:100%;top:0;z-index:100}
+    .grade-selector{display:flex;justify-content:center;flex-wrap:wrap;padding:12px;background:#e3f2fd;position:fixed;width:100%;top:68px;z-index:99}
+    .grade-btn{margin:4px 8px;padding:8px 16px;border:none;border-radius:20px;background:#4a6baf;color:#fff;cursor:pointer;transition:.3s}
+    .grade-btn:hover{background:#3a56a0}
+    .content-area{padding:160px 20px 30px;max-width:900px;margin:0 auto;text-align:center}
+    .back-btn-container{margin-top:30px}
+    .back-btn{display:inline-block;padding:10px 20px;background:#6a11cb;color:#fff;border-radius:20px;text-decoration:none;transition:.3s}
+    .back-btn:hover{background:#2575fc}
+    .activity-title{color:#2575fc;font-size:32px;margin-bottom:10px}
+    .activity-desc{font-size:18px;color:#555;margin-bottom:30px}
+    .cutting-board{position:relative;width:600px;height:400px;margin:0 auto 20px;background:#fff;border-radius:15px;box-shadow:0 4px 15px rgba(0,0,0,.1);overflow:hidden}
+    .trapezoid{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:200px;height:120px;background:#a8e6cf;clip-path:polygon(20% 0,80% 0,100% 100%,0 100%)}
+    .cut-line{position:absolute;background:#e74c3c;height:3px;border-radius:2px;transform-origin:center;cursor:grab;transition:.3s}
+    .cut-line:hover{height:5px;background:#c0392b}
+    .control-panel{display:flex;justify-content:center;gap:15px;flex-wrap:wrap;margin-bottom:20px}
+    .control-btn{padding:12px 24px;border:none;border-radius:25px;background:#4a6baf;color:#fff;font-size:16px;cursor:pointer;transition:.3s}
+    .control-btn:hover{background:#3a56a0}
+    .piece{position:absolute;width:120px;height:120px;background:#a8e6cf;border:2px solid #2ecc71;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;color:#333;opacity:0;transition:opacity .4s}
+    @media(max-width:768px){.cutting-board{width:100%;max-width:400px;height:300px}}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>五年级几何探险</h1>
+    <p>活动1：面积公式探索</p>
+  </header>
+  <div class="grade-selector">
+    <a href="grade1.html" class="grade-btn">一年级</a>
+    <a href="grade2.html" class="grade-btn">二年级</a>
+    <a href="grade3.html" class="grade-btn">三年级</a>
+    <a href="grade4.html" class="grade-btn">四年级</a>
+    <a href="grade5.html" class="grade-btn" style="background:#3a56a0">五年级</a>
+    <a href="grade6.html" class="grade-btn">六年级</a>
+  </div>
+
+  <div class="content-area">
+    <h2 class="activity-title">通过切割与重组探索面积公式</h2>
+    <p class="activity-desc">旋转并执行切割，梯形会分成两块，纯探索无测验。</p>
+
+    <div class="cutting-board" id="cutting-board">
+      <div class="trapezoid" id="trapezoid"></div>
+      <div class="cut-line" id="cut-line" style="width:200px;top:50%;left:50%;transform:translate(-50%,-50%) rotate(0deg);"></div>
+      <!-- 切割后两片 -->
+      <div class="piece" id="tri"  style="top:30px;left:50px;">梯形</div>
+      <div class="piece" id="trap" style="top:200px;left:50px;">梯形</div>
+    </div>
+
+    <div class="control-panel">
+      <button class="control-btn" onclick="rotateCut(-15)">↺ 旋转</button>
+      <button class="control-btn" onclick="rotateCut(15)">↻ 旋转</button>
+      <button class="control-btn" onclick="cutIt()">✂️ 切割</button>
+      <button class="control-btn" onclick="location.reload()">🔄 重置</button>
+    </div>
+
+    <div class="back-btn-container">
+      <a href="grade5.html" class="back-btn">返回五年级主页</a>
+    </div>
+  </div>
+
+  <script>
+    let currentAngle = 0;
+    function rotateCut(d) {
+      currentAngle += d;
+      document.getElementById('cut-line').style.transform = `translate(-50%,-50%) rotate(${currentAngle}deg)`;
+    }
+    function cutIt() {
+      document.getElementById('trapezoid').style.opacity =
+      document.getElementById('cut-line').style.opacity = 0;
+      document.getElementById('tri').style.opacity  = 1;
+      document.getElementById('trap').style.opacity = 1;
+    }
+  </script>
+</body>
+</html>

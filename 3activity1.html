@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>三年级几何探险 - 活动1：周长测量师</title>
+  <style>
+    /* ====== 复用原框架 ====== */
+    body{font-family:'Microsoft YaHei',sans-serif;background:#f5f9ff;margin:0;padding:0}
+    header{background:linear-gradient(135deg,#6a11cb 0%,#2575fc 100%);color:#fff;text-align:center;padding:18px;position:fixed;width:100%;top:0;z-index:100}
+    .grade-selector{display:flex;justify-content:center;flex-wrap:wrap;padding:12px;background:#e3f2fd;position:fixed;width:100%;top:68px;z-index:99}
+    .grade-btn{margin:4px 8px;padding:8px 16px;border:none;border-radius:20px;background:#4a6baf;color:#fff;cursor:pointer;transition:.3s}
+    .grade-btn:hover{background:#3a56a0}
+    .content-area{padding:160px 20px 30px;max-width:900px;margin:0 auto;text-align:center}
+    .back-btn-container{margin-top:30px}
+    .back-btn{display:inline-block;padding:10px 20px;background:#6a11cb;color:#fff;border-radius:20px;text-decoration:none;transition:.3s}
+    .back-btn:hover{background:#2575fc}
+    
+    /* ====== 活动1 特定样式 ====== */
+    .activity-title{color:#2575fc;font-size:32px;margin-bottom:10px}
+    .activity-desc{font-size:18px;color:#555;margin-bottom:30px}
+    .measurement-area{position:relative;width:600px;height:400px;margin:0 auto 20px;background:#fff;border-radius:15px;box-shadow:0 4px 15px rgba(0,0,0,.1);overflow:hidden}
+    .grid-bg{background-image:linear-gradient(rgba(0,0,0,.1) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.1) 1px,transparent 1px);background-size:20px 20px}
+    
+    /* 形状样式 */
+    .shape{position:absolute;border:3px solid;cursor:move}
+    .rectangle{top:80px;left:100px;width:200px;height:120px;background:rgba(255,173,173,0.5);border-color:#ff5252}
+    .square{top:150px;left:350px;width:120px;height:120px;background:rgba(173,216,230,0.5);border-color:#2196f3}
+    
+    /* 测量工具 */
+    .ruler{position:absolute;width:250px;height:30px;background:#ffd54f;border-radius:4px;box-shadow:0 2px 5px rgba(0,0,0,.2);cursor:pointer;z-index:10}
+    .ruler::before{content:'';position:absolute;left:0;top:0;width:100%;height:10px;background:repeating-linear-gradient(90deg,#000 0%,#000 2%,transparent 2%,transparent 4%)}
+    .ruler::after{content:'0';position:absolute;left:5px;top:12px;font-size:12px}
+    .ruler-handle{position:absolute;right:0;top:0;width:15px;height:100%;background:#ffb300;border-radius:0 4px 4px 0;cursor:grab}
+    
+    /* 测量结果 */
+    .measure-result{font-size:20px;color:#2575fc;margin:20px 0;padding:15px;background:#e3f2fd;border-radius:10px;display:inline-block}
+    
+    /* 控制按钮 */
+    .controls{display:flex;justify-content:center;gap:15px;margin-top:20px}
+    .control-btn{padding:10px 20px;background:#6a11cb;color:white;border:none;border-radius:20px;cursor:pointer;transition:.3s}
+    .control-btn:hover{background:#2575fc}
+    
+    /* 响应式调整 */
+    @media(max-width:768px){
+      .measurement-area{width:100%;max-width:400px;height:300px}
+      .rectangle{top:60px;left:50px;width:150px;height:90px}
+      .square{top:120px;left:200px;width:90px;height:90px}
+      .ruler{width:180px}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>三年级几何探险</h1>
+    <p>活动1：周长测量师</p>
+  </header>
+  <div class="grade-selector">
+    <a href="grade1.html" class="grade-btn">一年级</a>
+    <a href="grade2.html" class="grade-btn">二年级</a>
+    <a href="grade3.html" class="grade-btn" style="background:#3a56a0">三年级</a>
+    <a href="grade4.html" class="grade-btn">四年级</a>
+    <a href="grade5.html" class="grade-btn">五年级</a>
+    <a href="grade6.html" class="grade-btn">六年级</a>
+  </div>
+
+  <div class="content-area">
+    <h2 class="activity-title">周长测量师</h2>
+    <p class="activity-desc">使用虚拟尺子测量各种四边形的周长，学习周长的概念！</p>
+
+    <!-- 测量区域 -->
+    <div class="measurement-area grid-bg">
+      <div class="shape rectangle" id="rectangle"></div>
+      <div class="shape square" id="square"></div>
+      
+      <!-- 测量尺 -->
+      <div class="ruler" id="ruler">
+        <div class="ruler-handle"></div>
+      </div>
+    </div>
+
+    <!-- 测量结果 -->
+    <div class="measure-result" id="result">
+      请拖动尺子测量图形的边长，然后计算周长
+    </div>
+    
+    <!-- 控制按钮 -->
+    <div class="controls">
+      <button class="control-btn" onclick="measureRectangle()">测量长方形</button>
+      <button class="control-btn" onclick="measureSquare()">测量正方形</button>
+      <button class="control-btn" onclick="resetRuler()">重置尺子</button>
+    </div>
+    
+    <!-- 指导说明 -->
+    <div style="margin-top:30px;padding:15px;background:#e8f5e9;border-radius:10px;text-align:left">
+      <h3 style="color:#2e7d32;margin-top:0">活动指导：</h3>
+      <ol>
+        <li>拖动尺子到图形边上，测量每条边的长度</li>
+        <li>点击"测量长方形"或"测量正方形"按钮查看提示</li>
+        <li>记住：周长是图形所有边的长度总和</li>
+        <li>长方形周长 = (长 + 宽) × 2</li>
+        <li>正方形周长 = 边长 × 4</li>
+      </ol>
+    </div>
+
+    <div class="back-btn-container">
+      <a href="grade3.html" class="back-btn">返回三年级主页</a>
+    </div>
+  </div>
+
+  <script>
+    // 简单的测量交互功能
+    const ruler = document.getElementById('ruler');
+    const result = document.getElementById('result');
+    let isDragging = false;
+    let startX, startY, initialLeft, initialTop;
+
+    // 初始化尺子位置
+    ruler.style.left = '50px';
+    ruler.style.top = '300px';
+
+    // 鼠标拖动功能
+    ruler.addEventListener('mousedown', function(e) {
+      if (e.target.classList.contains('ruler-handle') || e.target === ruler) {
+        isDragging = true;
+        startX = e.clientX;
+        startY = e.clientY;
+        initialLeft = parseInt(window.getComputedStyle(ruler).left);
+        initialTop = parseInt(window.getComputedStyle(ruler).top);
+        
+        // 防止拖动时选中文本
+        e.preventDefault();
+      }
+    });
+
+    document.addEventListener('mousemove', function(e) {
+      if (isDragging) {
+        const dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+        ruler.style.left = (initialLeft + dx) + 'px';
+        ruler.style.top = (initialTop + dy) + 'px';
+      }
+    });
+
+    document.addEventListener('mouseup', function() {
+      isDragging = false;
+    });
+
+    // 触摸设备支持
+    ruler.addEventListener('touchstart', function(e) {
+      if (e.target.classList.contains('ruler-handle') || e.target === ruler) {
+        isDragging = true;
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+        initialLeft = parseInt(window.getComputedStyle(ruler).left);
+        initialTop = parseInt(window.getComputedStyle(ruler).top);
+        e.preventDefault();
+      }
+    });
+
+    document.addEventListener('touchmove', function(e) {
+      if (isDragging) {
+        const dx = e.touches[0].clientX - startX;
+        const dy = e.touches[0].clientY - startY;
+        ruler.style.left = (initialLeft + dx) + 'px';
+        ruler.style.top = (initialTop + dy) + 'px';
+        e.preventDefault();
+      }
+    });
+
+    document.addEventListener('touchend', function() {
+      isDragging = false;
+    });
+
+    // 测量功能
+    function measureRectangle() {
+      result.innerHTML = '长方形: 长=12cm, 宽=8cm<br>周长 = (12 + 8) × 2 = 40cm';
+      result.style.color = '#ff5252';
+      
+      // 简单动画效果
+      setTimeout(() => {
+        document.getElementById('rectangle').style.boxShadow = '0 0 0 3px #ff5252';
+      }, 500);
+    }
+
+    function measureSquare() {
+      result.innerHTML = '正方形: 边长=10cm<br>周长 = 10 × 4 = 40cm';
+      result.style.color = '#2196f3';
+      
+      // 简单动画效果
+      setTimeout(() => {
+        document.getElementById('square').style.boxShadow = '0 0 0 3px #2196f3';
+      }, 500);
+    }
+
+    function resetRuler() {
+      ruler.style.left = '50px';
+      ruler.style.top = '300px';
+      result.innerHTML = '请拖动尺子测量图形的边长，然后计算周长';
+      result.style.color = '#2575fc';
+      
+      // 重置高亮
+      document.getElementById('rectangle').style.boxShadow = 'none';
+      document.getElementById('square').style.boxShadow = 'none';
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>二年级几何探险</title>
+    <style>
+        /* 全局样式 */
+        body {
+            font-family: 'Arial Rounded MT Bold', 'Microsoft YaHei', sans-serif;
+            background-color: #fff9f5;
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #ff7e5f 0%, #feb47b 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        
+        .grade-selector {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            padding: 15px;
+            background-color: #fff3e0;
+            position: fixed;
+            width: 100%;
+            top: 100px;
+            z-index: 99;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .grade-btn {
+            margin: 5px;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 20px;
+            background-color: #ff9e6d;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .grade-btn:hover, .grade-btn.active {
+            background-color: #ff8a50;
+            transform: translateY(-2px);
+        }
+        
+        .content-area {
+            padding: 180px 20px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        /* 学习目标部分 */
+        .learning-objectives {
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .objectives-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .objective-item {
+            background-color: #fff3e0;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #ff7e5f;
+        }
+        
+        /* 基础知识复习区 */
+        .knowledge-review {
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .review-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 15px;
+        }
+        
+        .review-card {
+            flex: 1;
+            min-width: 250px;
+            background-color: #f9f9f9;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        
+        .formula-box {
+            background-color: #fff3e0;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+        }
+        
+        /* 活动卡片样式 */
+        .activity-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .activity-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+            position: relative;
+        }
+        
+        .activity-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+        
+        .activity-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            background-color: #fff3e0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+        }
+        
+        .difficulty {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: #ffc107;
+            color: #333;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.8em;
+        }
+        
+        /* 进度跟踪 */
+        .progress-section {
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 30px 0;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .progress-bar {
+            height: 20px;
+            background-color: #e9ecef;
+            border-radius: 10px;
+            margin: 15px 0;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #ff7e5f 0%, #feb47b 100%);
+            border-radius: 10px;
+            width: 0%;
+            transition: width 1s ease-in-out;
+        }
+        
+        /* 测验部分 */
+        .quiz-section {
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 30px 0;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .quiz-container {
+            margin-top: 20px;
+        }
+        
+        .quiz-question {
+            margin-bottom: 20px;
+            padding: 15px;
+            background-color: #f9f9f9;
+            border-radius: 8px;
+        }
+        
+        .quiz-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .quiz-option {
+            padding: 10px;
+            background-color: #ffefdd;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .quiz-option:hover {
+            background-color: #ffe0bd;
+        }
+        
+        .quiz-submit {
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: #ff7e5f;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .quiz-submit:hover {
+            background-color: #feb47b;
+        }
+        
+        /* 返回按钮 */
+        .back-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: #ff7e5f;
+            color: white;
+            border-radius: 20px;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .back-btn:hover {
+            background-color: #feb47b;
+            transform: translateY(-2px);
+        }
+
+        .back-btn-container {
+            width: 100%;
+            text-align: center;
+            margin-top: 30px;
+        }
+        
+        /* 响应式调整 */
+        @media (max-width: 768px) {
+            .content-area {
+                padding-top: 160px;
+            }
+            
+            .grade-selector {
+                top: 80px;
+            }
+            
+            .quiz-options {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>二年级几何探险</h1>
+        <p>探索角度与对称，发现平移和旋转的奥秘</p>
+    </header>
+    
+    <div class="grade-selector">
+        <a href="grade1.html" class="grade-btn">一年级</a>
+        <a href="grade2.html" class="grade-btn active">二年级</a>
+        <a href="grade3.html" class="grade-btn">三年级</a>
+        <a href="grade4.html" class="grade-btn">四年级</a>
+        <a href="grade5.html" class="grade-btn">五年级</a>
+        <a href="grade6.html" class="grade-btn">六年级</a>
+    </div>
+    
+    <div class="content-area">
+        <h2 class="grade-title">二年级：角度与对称</h2>
+        
+        <!-- 学习目标部分 -->
+        <div class="learning-objectives">
+            <h3>🎯 学习目标</h3>
+            <div class="objectives-grid">
+                <div class="objective-item">
+                    <h4>认识角度</h4>
+                    <p>识别直角、锐角和钝角，了解它们的特点</p>
+                </div>
+                <div class="objective-item">
+                    <h4>理解对称</h4>
+                    <p>探索轴对称图形，找出对称轴</p>
+                </div>
+                <div class="objective-item">
+                    <h4>图形变换</h4>
+                    <p>观察平移和旋转现象，了解图形变换</p>
+                </div>
+                <div class="objective-item">
+                    <h4>实际应用</h4>
+                    <p>发现生活中角度与对称的应用</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 基础知识复习区 -->
+        <div class="knowledge-review">
+            <h3>📚 基础知识复习</h3>
+            <div class="review-content">
+                <div class="review-card">
+                    <h4>三种基本角度</h4>
+                    <p>角度是两条射线或线段从同一点出发形成的开口大小。</p>
+                    <div class="formula-box">
+                        直角：像书本的角，大小正好<br>
+                        锐角：比直角小，尖尖的<br>
+                        钝角：比直角大，开口宽
+                    </div>
+                </div>
+                <div class="review-card">
+                    <h4>轴对称图形</h4>
+                    <p>如果一个图形可以沿着一条直线对折，两边完全重合，这个图形就是轴对称图形。</p>
+                    <div class="formula-box">
+                        对称轴：对折的那条直线<br>
+                        常见轴对称图形：<br>
+                        正方形、长方形、圆形、心形
+                    </div>
+                </div>
+                <div class="review-card">
+                    <h4>平移与旋转</h4>
+                    <p>图形可以在平面上移动而不改变形状和大小。</p>
+                    <ul>
+                        <li>平移：图形沿着直线移动</li>
+                        <li>旋转：图形围绕一个点转动</li>
+                        <li>特点：变换后图形大小形状不变</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 进度跟踪 -->
+        <div class="progress-section">
+            <h3>📊 我的学习进度</h3>
+            <p>已完成: <span id="progress-percent">0</span>%</p>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+            <p>已解锁活动: <span id="unlocked-activities">0</span>/2</p>
+        </div>
+        
+        <h3>🎮 互动活动</h3>
+        <div class="activity-container">
+            <a href="2activity1.html" class="activity-card">
+                <span class="difficulty">初级</span>
+                <div class="activity-image">📐</div>
+                <h3>活动1：角度探险家</h3>
+                <p>通过互动游戏识别直角、锐角和钝角。</p>
+                <p><strong>指导：</strong>拖动角度分类器识别不同角度。</p>
+            </a>
+            
+            <a href="2activity2.html" class="activity-card">
+                <span class="difficulty">初级</span>
+                <div class="activity-image">🦋</div>
+                <h3>活动2：对称创造家</h3>
+                <p>通过拖拽创建对称图形，找出对称轴。</p>
+                <p><strong>指导：</strong>完成对称图形并画出对称轴。</p>
+            </a>
+        </div>
+        
+        <!-- 小测验部分 -->
+        <div class="quiz-section">
+            <h3>🧩 知识小测验</h3>
+            <p>完成以下问题测试你对角度与对称的理解：</p>
+            
+            <div class="quiz-container">
+                <div class="quiz-question">
+                    <h4>问题1：下面哪种角度比直角小？</h4>
+                    <div class="quiz-options">
+                        <div class="quiz-option" data-correct="true">A. 锐角</div>
+                        <div class="quiz-option">B. 钝角</div>
+                        <div class="quiz-option">C. 平角</div>
+                        <div class="quiz-option">D. 周角</div>
+                    </div>
+                </div>
+                
+                <div class="quiz-question">
+                    <h4>问题2：下面哪个图形不是轴对称图形？</h4>
+                    <div class="quiz-options">
+                        <div class="quiz-option">A. 正方形</div>
+                        <div class="quiz-option">B. 圆形</div>
+                        <div class="quiz-option" data-correct="true">C. 平行四边形</div>
+                        <div class="quiz-option">D. 等腰三角形</div>
+                    </div>
+                </div>
+                
+                <button class="quiz-submit">提交答案</button>
+            </div>
+        </div>
+        
+        <div class="back-btn-container">
+            <a href="index.html" class="back-btn">返回首页</a>
+        </div>
+    </div>
+
+    <script>
+        // 简单的进度跟踪功能
+        document.addEventListener('DOMContentLoaded', function() {
+            // 模拟进度数据（实际应用中可以从本地存储或服务器获取）
+            const progress = 25; // 百分比
+            const unlocked = 1; // 已解锁活动数
+            
+            // 更新进度条
+            const progressFill = document.getElementById('progress-fill');
+            const progressPercent = document.getElementById('progress-percent');
+            const unlockedActivities = document.getElementById('unlocked-activities');
+            
+            progressFill.style.width = progress + '%';
+            progressPercent.textContent = progress;
+            unlockedActivities.textContent = unlocked;
+            
+            // 测验功能
+            const quizOptions = document.querySelectorAll('.quiz-option');
+            const submitButton = document.querySelector('.quiz-submit');
+            
+            quizOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    // 移除之前的选择
+                    this.parentElement.querySelectorAll('.quiz-option').forEach(opt => {
+                        opt.style.backgroundColor = '#ffefdd';
+                    });
+                    
+                    // 标记当前选择
+                    this.style.backgroundColor = '#ffe0bd';
+                    this.dataset.selected = "true";
+                });
+            });
+            
+            submitButton.addEventListener('click', function() {
+                let score = 0;
+                const questions = document.querySelectorAll('.quiz-question');
+                
+                questions.forEach(question => {
+                    const selectedOption = question.querySelector('.quiz-option[data-selected="true"]');
+                    
+                    if (selectedOption && selectedOption.dataset.correct === "true") {
+                        score++;
+                        selectedOption.style.backgroundColor = '#d4edda';
+                    } else if (selectedOption) {
+                        selectedOption.style.backgroundColor = '#f8d7da';
+                        // 显示正确答案
+                        const correctOption = question.querySelector('.quiz-option[data-correct="true"]');
+                        correctOption.style.backgroundColor = '#d4edda';
+                    }
+                });
+                
+                alert(`测验完成！您的得分是：${score}/${questions.length}`);
+            });
+        });
+    </script>
+</body>
+</html>

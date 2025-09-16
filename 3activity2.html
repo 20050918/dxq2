@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>三年级几何探险 - 活动2：面积探索</title>
+  <style>
+    /* ====== 复用原框架 ====== */
+    body{font-family:'Microsoft YaHei',sans-serif;background:#f5f9ff;margin:0;padding:0}
+    header{background:linear-gradient(135deg,#6a11cb 0%,#2575fc 100%);color:#fff;text-align:center;padding:18px;position:fixed;width:100%;top:0;z-index:100}
+    .grade-selector{display:flex;justify-content:center;flex-wrap:wrap;padding:12px;background:#e3f2fd;position:fixed;width:100%;top:68px;z-index:99}
+    .grade-btn{margin:4px 8px;padding:8px 16px;border:none;border-radius:20px;background:#4a6baf;color:#fff;cursor:pointer;transition:.3s}
+    .grade-btn:hover{background:#3a56a0}
+    .content-area{padding:160px 20px 30px;max-width:900px;margin:0 auto;text-align:center}
+    .back-btn-container{margin-top:30px}
+    .back-btn{display:inline-block;padding:10px 20px;background:#6a11cb;color:#fff;border-radius:20px;text-decoration:none;transition:.3s}
+    .back-btn:hover{background:#2575fc}
+    
+    /* ====== 三年级活动2 特定样式 ====== */
+    .activity-title{color:#2575fc;font-size:32px;margin-bottom:10px}
+    .activity-desc{font-size:18px;color:#555;margin-bottom:30px}
+    
+    /* 形状展示区 */
+    .shape-container{display:flex;justify-content:space-around;flex-wrap:wrap;margin:30px 0}
+    .shape-card{width:250px;padding:20px;margin:15px;background:#fff;border-radius:15px;box-shadow:0 4px 15px rgba(0,0,0,.1)}
+    .shape{position:relative;width:200px;height:150px;margin:0 auto;background:#a8e6cf;border:2px solid #2ecc71}
+    .square{width:150px;height:150px}
+    .dim-label{position:absolute;background:#ffffffaa;padding:2px 6px;border-radius:4px;font-size:14px}
+    
+    /* 交互区域 */
+    .interactive-area{background:#fff;border-radius:15px;padding:25px;margin:25px 0;box-shadow:0 4px 15px rgba(0,0,0,.1)}
+    .input-group{margin:15px 0}
+    label{display:block;margin-bottom:8px;font-weight:bold;color:#444}
+    input{padding:10px;border:2px solid #ddd;border-radius:8px;width:100px;text-align:center;font-size:16px}
+    button{padding:12px 25px;background:#4CAF50;color:white;border:none;border-radius:8px;cursor:pointer;font-size:16px;margin:10px 5px;transition:.3s}
+    button:hover{background:#3e8e41}
+    #check-btn{background:#2196F3}
+    #check-btn:hover{background:#0b7dda}
+    #next-btn{background:#ff9800}
+    #next-btn:hover{background:#e68a00}
+    
+    /* 反馈区域 */
+    .feedback{min-height:60px;margin-top:20px;padding:15px;border-radius:10px;font-size:18px}
+    .correct{background:#d4edda;color:#155724;border:1px solid #c3e6cb}
+    .incorrect{background:#f8d7da;color:#721c24;border:1px solid #f5c6cb}
+    
+    /* 响应式设计 */
+    @media(max-width:768px){
+      .shape-card{width:100%}
+      .shape{width:150px;height:120px}
+      .square{width:120px;height:120px}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>三年级几何探险</h1>
+    <p>活动2：长方形与正方形面积探索</p>
+  </header>
+  
+  <div class="grade-selector">
+    <a href="grade1.html" class="grade-btn">一年级</a>
+    <a href="grade2.html" class="grade-btn">二年级</a>
+    <a href="grade3.html" class="grade-btn" style="background:#3a56a0">三年级</a>
+    <a href="grade4.html" class="grade-btn">四年级</a>
+    <a href="grade5.html" class="grade-btn">五年级</a>
+    <a href="grade6.html" class="grade-btn">六年级</a>
+  </div>
+
+  <div class="content-area">
+    <h2 class="activity-title">长方形与正方形面积计算</h2>
+    <p class="activity-desc">学习如何计算长方形和正方形的面积，并通过互动练习巩固知识！</p>
+    
+    <!-- 形状展示区 -->
+    <div class="shape-container">
+      <div class="shape-card">
+        <h3>长方形</h3>
+        <div class="shape">
+          <div class="dim-label" style="top:-25px;left:70px;">长度: 8 cm</div>
+          <div class="dim-label" style="top:50px;right:-40px;transform:rotate(90deg);">宽度: 5 cm</div>
+        </div>
+        <p>长方形面积 = 长度 × 宽度</p>
+        <p>8 × 5 = 40 cm²</p>
+      </div>
+      
+      <div class="shape-card">
+        <h3>正方形</h3>
+        <div class="shape square">
+          <div class="dim-label" style="top:-25px;left:50px;">边长: 6 cm</div>
+        </div>
+        <p>正方形面积 = 边长 × 边长</p>
+        <p>6 × 6 = 36 cm²</p>
+      </div>
+    </div>
+    
+    <!-- 交互区域 -->
+    <div class="interactive-area">
+      <h3>来试试计算面积吧！</h3>
+      
+      <div id="question-area">
+        <p id="question-text">一个长方形的长度是 7 cm，宽度是 4 cm，它的面积是多少？</p>
+        
+        <div class="input-group">
+          <label for="answer-input">你的答案 (cm²):</label>
+          <input type="number" id="answer-input" min="0">
+        </div>
+        
+        <button id="check-btn">检查答案</button>
+        <button id="next-btn" style="display:none;">下一题</button>
+      </div>
+      
+      <div id="feedback" class="feedback"></div>
+    </div>
+    
+    <div class="back-btn-container">
+      <a href="grade3.html" class="back-btn">返回三年级主页</a>
+    </div>
+  </div>
+
+  <script>
+    // 问题和答案数据
+    const questions = [
+      {
+        text: "一个长方形的长度是 7 cm，宽度是 4 cm，它的面积是多少？",
+        answer: 28,
+        hint: "记得使用公式：长度 × 宽度"
+      },
+      {
+        text: "一个正方形的边长是 5 cm，它的面积是多少？",
+        answer: 25,
+        hint: "正方形面积 = 边长 × 边长"
+      },
+      {
+        text: "一个长方形的长度是 9 cm，宽度是 3 cm，它的面积是多少？",
+        answer: 27,
+        hint: "长方形面积 = 长度 × 宽度"
+      },
+      {
+        text: "一个正方形的边长是 8 cm，它的面积是多少？",
+        answer: 64,
+        hint: "不要忘记是边长乘以边长哦！"
+      }
+    ];
+    
+    let currentQuestion = 0;
+    const answerInput = document.getElementById('answer-input');
+    const checkBtn = document.getElementById('check-btn');
+    const nextBtn = document.getElementById('next-btn');
+    const feedbackEl = document.getElementById('feedback');
+    const questionText = document.getElementById('question-text');
+    
+    // 检查答案
+    checkBtn.addEventListener('click', function() {
+      const userAnswer = parseInt(answerInput.value);
+      const correctAnswer = questions[currentQuestion].answer;
+      
+      if (isNaN(userAnswer)) {
+        feedbackEl.textContent = "请输入一个数字作为答案！";
+        feedbackEl.className = "feedback incorrect";
+        return;
+      }
+      
+      if (userAnswer === correctAnswer) {
+        feedbackEl.textContent = "太棒了！答对了！✓ " + questions[currentQuestion].hint;
+        feedbackEl.className = "feedback correct";
+        checkBtn.style.display = 'none';
+        nextBtn.style.display = 'inline-block';
+      } else {
+        feedbackEl.textContent = "再试一次！提示: " + questions[currentQuestion].hint;
+        feedbackEl.className = "feedback incorrect";
+      }
+    });
+    
+    // 下一题
+    nextBtn.addEventListener('click', function() {
+      currentQuestion = (currentQuestion + 1) % questions.length;
+      questionText.textContent = questions[currentQuestion].text;
+      answerInput.value = '';
+      feedbackEl.textContent = '';
+      feedbackEl.className = 'feedback';
+      checkBtn.style.display = 'inline-block';
+      nextBtn.style.display = 'none';
+    });
+  </script>
+</body>
+</html>
